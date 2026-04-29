@@ -18,48 +18,42 @@
  */
 
 import React from 'react';
-import * as Iconsax from 'iconsax-reactjs';
+import {
+  Home2, Element4, Profile2User, Calendar, NoteText, Activity, Health,
+  Building, Profile, Chart, MagicStar, Notification, Setting2,
+  SearchNormal1, Grid2, Add, TickCircle, Danger, InfoCircle, CloseCircle,
+  Trash, Edit2, LogoutCurve, ArrowDown2, ArrowRight2, SidebarLeft,
+} from 'iconsax-reactjs';
 
-/**
- * Map our internal name → iconsax-reactjs component name.
- * Keep this list ordered by category for readability.
- */
 const ICONSAX_MAP = {
-  // Navigation / structure
-  home: 'Home2',
-  dashboard: 'Element4',
-  patients: 'Profile2User',
-  calendar: 'Calendar',
-  prescription: 'NoteText',
-  lab: 'Activity',
-  pill: 'Health',
-  stethoscope: 'Health',
-  building: 'Building',
-  user: 'Profile',
-  chart: 'Chart',
-  ai: 'MagicStar',
-
-  // Toolbar
-  bell: 'Notification',
-  settings: 'Setting2',
-  search: 'SearchNormal1',
-  grid: 'Grid2',
-
-  // Actions
-  plus: 'Add',
-  check: 'TickCircle',
-  'check-circle': 'TickCircle',
-  'alert-circle': 'Danger',
-  'info-circle': 'InfoCircle',
-  x: 'CloseCircle',
-  trash: 'Trash',
-  edit: 'Edit2',
-  logout: 'LogoutCurve',
-
-  // Direction
-  'chevron-down': 'ArrowDown2',
-  'chevron-right': 'ArrowRight2',
-  'sidebar-left': 'SidebarLeft',
+  home: Home2,
+  dashboard: Element4,
+  patients: Profile2User,
+  calendar: Calendar,
+  prescription: NoteText,
+  lab: Activity,
+  pill: Health,
+  stethoscope: Health,
+  building: Building,
+  user: Profile,
+  chart: Chart,
+  ai: MagicStar,
+  bell: Notification,
+  settings: Setting2,
+  search: SearchNormal1,
+  grid: Grid2,
+  plus: Add,
+  check: TickCircle,
+  'check-circle': TickCircle,
+  'alert-circle': Danger,
+  'info-circle': InfoCircle,
+  x: CloseCircle,
+  trash: Trash,
+  edit: Edit2,
+  logout: LogoutCurve,
+  'chevron-down': ArrowDown2,
+  'chevron-right': ArrowRight2,
+  'sidebar-left': SidebarLeft,
 };
 
 /**
@@ -103,8 +97,7 @@ const Icon = ({
   }
 
   /* Iconsax-backed glyph */
-  const iconsaxName = ICONSAX_MAP[name];
-  const Component = iconsaxName ? Iconsax[iconsaxName] : null;
+  const Component = ICONSAX_MAP[name] ?? null;
 
   if (!Component) {
     if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
